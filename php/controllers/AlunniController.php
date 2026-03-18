@@ -8,6 +8,7 @@ class AlunniController
         return new MySQLi('my_mariadb', 'root', 'ciccio', 'scuola');
     }
 
+    // GET /alunni
     public function index(Request $request, Response $response, $args) {
         $conn = $this->db();
         $result = $conn->query("SELECT * FROM alunni");
@@ -17,6 +18,7 @@ class AlunniController
         return $response->withHeader("Content-Type", "application/json")->withStatus(200);
     }
 
+    // GET /alunni {id}
     public function show(Request $request, Response $response, $args) {
         $conn = $this->db();
         $id = (int)$args['id'];
@@ -36,6 +38,7 @@ class AlunniController
         return $response->withHeader("Content-Type", "application/json")->withStatus(200);
     }
 
+    // POST /alunni
     public function create(Request $request, Response $response, $args) {
         $conn = $this->db();
         $data = json_decode($request->getBody()->getContents(), true);
@@ -50,6 +53,7 @@ class AlunniController
         return $response->withHeader("Content-Type", "application/json")->withStatus(201);
     }
     
+    // PUT /alunni/{id}
     public function update(Request $request, Response $response, $args) {
         $conn = $this->db();
         $id = (int)$args['id'];
@@ -63,6 +67,7 @@ class AlunniController
         return $response->withHeader("Content-Type", "application/json")->withStatus(200);
     }
 
+    // DELETE /alunni/{id}
     public function destroy(Request $request, Response $response, $args) {
         $conn = $this->db();
         $id = (int)$args['id'];

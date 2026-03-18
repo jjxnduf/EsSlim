@@ -26,4 +26,10 @@ $app->post('/alunni', "AlunniController:create");
 $app->put('/alunni/{id}', "AlunniController:update");
 $app->delete('/alunni/{id}', "AlunniController:destroy");
 
+$app->get('/alunni/{id}//certificazioni', "CertificazioniController:index");
+$app->get('/certificazioni/{id}', "CertificazioniController:show");
+$app->post('/alunni/{id}/certificazioni', "CertificazioniController:create");
+$app->put('/certificazioni/{id}', "CertificazioniController:update");
+$app->delete('/certificazioni/{id}', "CertificazioniController:destroy");
+
 $app->run();
